@@ -1,0 +1,125 @@
+ <!DOCTYPE html>
+<html>
+<head>
+    <title>Weekly Todo List</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 40px;
+            background-color: #eef2f3;
+        }
+        .container {
+            max-width: 650px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 30px;
+        }
+        form {
+            display: flex;
+            margin-bottom: 25px;
+        }
+        form input {
+            flex: 1;
+            padding: 12px 15px;
+            font-size: 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px 0 0 6px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        form input:focus {
+            border-color: #3498db;
+        }
+        form button {
+            padding: 12px 25px;
+            font-size: 16px;
+            background: #2ecc71;
+            color: white;
+            border: none;
+            border-radius: 0 6px 6px 0;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .todo-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 10px;
+            border-bottom: 1px solid #f1f1f1;
+        }
+        .todo-details {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .todo-text {
+            font-size: 16px;
+            color: #34495e;
+            font-weight: 500;
+        }
+        .status-badge {
+            align-self: flex-start;
+            padding: 4px 10px;
+            font-size: 11px;
+            border-radius: 50px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .Pending { background: #f1c40f; color: #fff; }
+        .Completed { background: #2ecc71; color: #fff; }
+        .actions {
+            display: flex;
+            gap: 8px;
+        }
+        .btn {
+            padding: 6px 14px;
+            border: none;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .btn-show { background: #34495e; color: white; }
+        .btn-edit { background: #3498db; color: white; }
+        .btn-delete { background: #e74c3c; color: white; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Weekly Task Manager</h1>
+
+        <form action="/todos" method="post">
+            <input type="text" name="task" placeholder="Enter new weekly task..." required>
+            <button type="submit">Add Task</button>
+        </form>
+
+        <div>
+            <% todos.forEach((item) => { %>
+                <div class="todo-item">
+                    <div class="todo-details">
+                        <span class="todo-text"><%= item.task %></span>
+                        <span class="status-badge <%= item.status %>"><%= item.status %></span>
+                    </div>
+                    <div class="actions">
+                        <a href="/todos/<%= item.id %>" class="btn btn-show">Show</a>
+                        <a href="/todos/<%= item.id %>/edit" class="btn btn-edit">Edit</a>
+                        <form action="/todos/<%= item.id %>?_method=DELETE" method="post" style="margin:0;">
+                            <button type="submit" class="btn btn-delete">Delete</button>
+                        </form>
+                    </div>
+                </div>
+            <% }) %>
+        </div>
+    </div>
+</body>
+</html>

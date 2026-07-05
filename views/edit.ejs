@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Task</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background-color: #f4f4f9; }
+        .container { max-width: 400px; margin: 0 auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        h1 { text-align: center; color: #333; }
+        label { display: block; margin-top: 15px; font-weight: bold; color: #555; }
+        input[type="text"], select { width: 100%; padding: 10px; margin-top: 5px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px; }
+        button { width: 100%; padding: 10px; background: #007bff; color: white; border: none; border-radius: 4px; font-size: 16px; margin-top: 20px; cursor: pointer; }
+        .back-link { display: block; text-align: center; margin-top: 15px; color: #555; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Update Task</h1>
+        <form action="/todos/<%= todo.id %>?_method=PUT" method="post">
+            <label>Task Description:</label>
+            <input type="text" name="task" value="<%= todo.task %>" required>
+
+            <label>Change Status:</label>
+            <select name="status">
+                <option value="Pending" <%= todo.status === 'Pending' ? 'selected' : '' %>>Pending</option>
+                <option value="Completed" <%= todo.status === 'Completed' ? 'selected' : '' %>>Completed</option>
+            </select>
+
+            <button type="submit">Update Task</button>
+        </form>
+        <a href="/todos" class="back-link">Back to Todo List</a>
+    </div>
+</body>
+</html>
