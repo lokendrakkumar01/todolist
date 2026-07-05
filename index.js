@@ -15,6 +15,10 @@ let todos = [
   { id: 2, task: 'Review Express.js basics', status: 'Completed' },
 ];
 
+app.get('/', (req, res) => {
+  res.redirect('/todos');
+});
+
 app.get('/todos', (req, res) => {
   res.render('index', { todos });
 });
